@@ -43,6 +43,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Permitimos las consultas previas OPTIONS del navegador (CORS)
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                // Ruta raíz, salud y errores públicos para que http://localhost:8080 responda correctamente
+                .requestMatchers("/", "/error", "/api/health").permitAll()
                 // Documentación Swagger / OpenAPI pública para poder abrirla y probar consultas
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 // Login y registro son públicos
@@ -74,7 +76,12 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000", "http://localhost:5173"));
+        config.setAllowedOrigins(List.of(
+                "http://localhost:3000",
+                "http://127.0.0.1:3000",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173"
+        ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setAllowCredentials(true);

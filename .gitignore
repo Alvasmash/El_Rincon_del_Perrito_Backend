@@ -1,0 +1,19 @@
+# Compilación Maven y Java
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Variables de entorno y logs
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
